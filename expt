@@ -1,0 +1,115 @@
+1. Write a program to create a simple linked list in C using pointer and structure.
+#include <stdio.h>
+#include <stdlib.h>
+
+
+struct Node 
+{
+    int data;
+    struct Node* next;
+};
+
+int main() {
+    // Creating nodes using dynamic memory allocation
+    struct Node* head = NULL;
+    struct Node* second = NULL;
+    struct Node* third = NULL;
+
+    // Allocate memory for nodes
+    head = (struct Node*)malloc(sizeof(struct Node));
+    second = (struct Node*)malloc(sizeof(struct Node));
+    third = (struct Node*)malloc(sizeof(struct Node));
+
+    // Assign data and link nodes
+    head->data = 10;
+    head->next = second;
+
+    second->data = 20;
+    second->next = third;
+
+    third->data = 30;
+    third->next = NULL;
+
+    // Print the linked list
+    struct Node* ptr = head;
+    printf("Linked List: ");
+    while (ptr != NULL) {
+        printf("%d -> ", ptr->data);
+        ptr = ptr->next;
+    }
+    printf("NULL\n");
+
+    // Free allocated memory
+    free(head);
+    free(second);
+    free(third);
+
+    return 0;
+}
+
+
+2. Write a program to insert item in middle of the linked list.
+#include <stdio.h>
+#include <stdlib.h>
+
+// Node structure
+struct Node {
+    int data;
+    struct Node* next;
+};
+
+// Function to insert in the middle
+void insertInMiddle(struct Node* head, int data, int position) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = data;
+
+    struct Node* temp = head;
+
+    // Traverse to the node before the insertion position
+    for (int i = 1; i < position - 1 && temp != NULL; i++) {
+        temp = temp->next;
+    }
+
+    if (temp == NULL) {
+        printf("Position out of range!\n");
+        return;
+    }
+
+    newNode->next = temp->next;
+    temp->next = newNode;
+
+    printf("Item inserted at position %d.\n", position);
+}
+
+// Function to print the linked list
+void printList(struct Node* head) {
+    struct Node* temp = head;
+    while (temp != NULL) {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+
+int main() {
+    // Creating initial list: 10 -> 20 -> 30
+    struct Node* head = (struct Node*)malloc(sizeof(struct Node));
+    struct Node* second = (struct Node*)malloc(sizeof(struct Node));
+    struct Node* third = (struct Node*)malloc(sizeof(struct Node));
+
+    head->data = 10; head->next = second;
+    second->data = 20; second->next = third;
+    third->data = 30; third->next = NULL;
+
+    printf("Original List: ");
+    printList(head);
+
+    // Insert 25 at position 3 (middle)
+    insertInMiddle(head, 25, 3);
+
+    printf("Updated List: ");
+    printList(head);
+
+    return 0;
+}
+
